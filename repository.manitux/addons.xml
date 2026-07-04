@@ -28,7 +28,7 @@
 </addon>
 <addon id="plugin.video.hdfilmcehennemi"
        name="HDFilmCehennemi"
-       version="1.0.14"
+       version="1.0.15"
        provider-name="manitux">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -51,7 +51,7 @@
 </addon>
 <addon id="plugin.video.filmmakinesi"
        name="FilmMakinesi"
-       version="1.0.9"
+       version="1.0.10"
        provider-name="manitux">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
