@@ -310,7 +310,7 @@
 </addon>
 <addon id="plugin.video.dizibal"
        name="Dizibal"
-       version="1.0.0"
+       version="1.0.1"
        provider-name="manitux">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -323,7 +323,30 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary>Dizibal Kodi video eklentisi</summary>
-        <description>Dizibal uzerinden film, dizi, anime ve bolum kaynaklarini listeler.</description>
+        <description>Dizibal üzerinden film, dizi, anime ve bölüm kaynaklarını listeler.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
+<addon id="plugin.video.sinewix"
+       name="SineWix"
+       version="1.0.1"
+       provider-name="manitux">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.manituxui"/>
+        <import addon="script.module.manituxhttp"/>
+        <import addon="inputstream.adaptive" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary>SineWix Kodi video eklentisi</summary>
+        <description>SineWix üzerinden film, dizi, anime ve bölüm kaynaklarını listeler.</description>
         <platform>all</platform>
         <license>GPL-3.0-or-later</license>
         <assets>
