@@ -151,9 +151,14 @@ def build_url(query):
 
 
 def art_url(url, referer=None):
-    if not url or "|" in url or not url.startswith(("http://", "https://")):
-        return url
-    return url + kodi_headers(referer or BASE_URL + "/")
+    if not url:
+        return ""
+    url = url.strip()
+    if "|" in url:
+        url = url.split("|", 1)[0]
+    if url.startswith("//"):
+        url = "https:" + url
+    return url
 
 
 def add_directory(title, action, url="", image="", plot=""):

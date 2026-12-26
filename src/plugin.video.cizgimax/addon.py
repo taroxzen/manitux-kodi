@@ -153,11 +153,14 @@ def build_url(query):
 
 
 def art_url(url, referer=None):
-    if not url or "|" in url or not url.startswith(("http://", "https://")):
-        return url
-    headers = ["User-Agent=" + quote(UA)]
-    headers.append("Referer=" + quote(referer or (BASE_URL + "/")))
-    return url + "|" + "&".join(headers)
+    if not url:
+        return ""
+    url = url.strip()
+    if "|" in url:
+        url = url.split("|", 1)[0]
+    if url.startswith("//"):
+        url = "https:" + url
+    return url
 
 
 def set_art(list_item, image, referer=None):

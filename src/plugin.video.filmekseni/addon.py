@@ -22,8 +22,8 @@ ADDON_ID = bytes.fromhex('706c7567696e2e766964656f2e66696c6d656b73656e69').decod
 II = ADDON_ID + bytes.fromhex('2e736b69705f6775695f756e74696c').decode('utf-8')
 ADDON = xbmcaddon.Addon(id=ADDON_ID)
 HANDLE = int(sys.argv[1])
-I = (ADDON.getSetting(bytes.fromhex('626173655f75726c').decode('utf-8')) or bytes.fromhex('68747470733a2f2f66696c6d656b73656e692e766970').decode('utf-8')).rstrip(bytes.fromhex('2f').decode('utf-8'))
-BASE_URL = bytes.fromhex('68747470733a2f2f66696c6d656b73656e692e766970').decode('utf-8') if I in (bytes.fromhex('68747470733a2f2f66696c6d656b73656e692e6e6c').decode('utf-8'), bytes.fromhex('68747470733a2f2f66696c6d656b73656e692e746f70').decode('utf-8')) else I
+I = (ADDON.getSetting('base_url') or 'https://filmekseni.pro').rstrip('/')
+BASE_URL = 'https://filmekseni.pro' if I in ('https://filmekseni.nl', 'https://filmekseni.top', 'https://filmekseni.vip') else I
 UA = ADDON.getSetting(bytes.fromhex('757365725f6167656e74').decode('utf-8')) or bytes.fromhex('4d6f7a696c6c612f352e3020285831313b204c696e7578207838365f363429204170706c655765624b69742f3533372e333620284b48544d4c2c206c696b65204765636b6f29204368726f6d652f3132342e30205361666172692f3533372e3336').decode('utf-8')
 site = FilmEkseniSite(BASE_URL, UA)
 extractor = VideoExtractor(UA, BASE_URL)
@@ -81,9 +81,14 @@ def build_url(query):
     return sys.argv[0] + bytes.fromhex('3f').decode('utf-8') + urlencode(query)
 
 def art_url(url, referer=None):
-    if not url or bytes.fromhex('7c').decode('utf-8') in url or (not url.startswith((bytes.fromhex('687474703a2f2f').decode('utf-8'), bytes.fromhex('68747470733a2f2f').decode('utf-8')))):
-        return url
-    return url + bytes.fromhex('7c557365722d4167656e743d').decode('utf-8') + quote(UA) + bytes.fromhex('26526566657265723d').decode('utf-8') + quote(referer or BASE_URL + bytes.fromhex('2f').decode('utf-8'))
+    if not url:
+        return ''
+    url = url.strip()
+    if '|' in url:
+        url = url.split('|', 1)[0]
+    if url.startswith('//'):
+        url = 'https:' + url
+    return url
 
 def add_directory(title, action, url=bytes.fromhex('').decode('utf-8'), image=bytes.fromhex('').decode('utf-8'), plot=bytes.fromhex('').decode('utf-8')):
     IIII = xbmcgui.ListItem(label=title)
