@@ -12,7 +12,7 @@ Repository add-on zip:
 
 Downloader by AFTVnews shorten code: 5156346
 
-https://raw.githubusercontent.com/manitux-app/kodi-plugins/main/repository.manitux-1.0.0.zip
+https://raw.githubusercontent.com/taroxzen/manitux-kodi/main/repository.manitux-1.0.1.zip
 
 After installing this zip file in Kodi using `Install from zip file`, plugins can be installed from the `Manitux Repository`.
 

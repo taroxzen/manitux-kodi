@@ -1,47 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="repository.manitux"
-       name="Manitux Repository"
+<addon id="plugin.video.cizgimax"
+       name="Cizgimax"
        version="1.0.0"
        provider-name="manitux">
     <requires>
-        <import addon="xbmc.addon" version="12.0.0"/>
-    </requires>
-    <extension point="xbmc.addon.repository" name="Manitux Repository">
-        <dir>
-            <info compressed="false">https://raw.githubusercontent.com/manitux-app/kodi-plugins/main/repository.manitux/addons.xml</info>
-            <checksum>https://raw.githubusercontent.com/manitux-app/kodi-plugins/main/repository.manitux/addons.xml.md5</checksum>
-            <datadir zip="true">https://raw.githubusercontent.com/manitux-app/kodi-plugins/main/repository.manitux/</datadir>
-        </dir>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary lang="tr_TR">Manitux Kodi eklenti deposu</summary>
-        <summary lang="en_GB">Manitux Kodi add-on repository</summary>
-        <description lang="tr_TR">Manitux Kodi eklentileri ve bağımlılıkları için depo.</description>
-        <description lang="en_GB">Repository for Manitux Kodi add-ons and dependencies.</description>
-        <platform>all</platform>
-        <license>MIT</license>
-        <assets>
-            <icon>icon.png</icon>
-        </assets>
-    </extension>
-</addon>
-<addon id="plugin.video.hdfilmcehennemi"
-       name="HDFilmCehennemi"
-       version="1.0.15"
-       provider-name="manitux">
-    <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.manituxui"/>
         <import addon="script.module.manituxhttp"/>
+        <import addon="inputstream.adaptive" optional="true"/>
         <import addon="plugin.video.youtube" optional="true"/>
     </requires>
     <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
         <provides>video</provides>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary>HDFilmCehennemi Kodi video eklentisi</summary>
-        <description>Hdfilmcehennemi üzerinden film ve dizi listeler, kaynakları çözer ve Kodi'de oynatir.</description>
+        <summary>Cizgimax Kodi video eklentisi</summary>
+        <description>Cizgimax uzerinden cizgi film, anime, dizi, bolum ve video kaynaklarini listeler.</description>
         <platform>all</platform>
         <license>GPL-3.0-or-later</license>
         <assets>
@@ -49,27 +24,27 @@
         </assets>
     </extension>
 </addon>
-<addon id="plugin.video.filmmakinesi"
-       name="FilmMakinesi"
-       version="1.0.11"
+<addon id="plugin.video.dizimom"
+       name="DiziMom"
+       version="1.0.4"
        provider-name="manitux">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.manituxui"/>
         <import addon="script.module.manituxhttp"/>
+        <import addon="inputstream.adaptive" optional="true"/>
         <import addon="plugin.video.youtube" optional="true"/>
     </requires>
     <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
         <provides>video</provides>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary>FilmMakinesi Kodi video eklentisi</summary>
-        <description>Filmmakinesi üzerinden film ve dizi listeler, kaynaklari çözer ve Kodi'de oynatir.</description>
+        <summary>DiziMom Kodi video eklentisi</summary>
+        <description>DiziMom uzerinden dizi, bolum ve video kaynaklarini listeler.</description>
         <platform>all</platform>
         <license>GPL-3.0-or-later</license>
         <assets>
             <icon>icon.png</icon>
-            <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
 </addon>
@@ -119,21 +94,117 @@
         </assets>
     </extension>
 </addon>
-<addon id="script.manitux.repoinstaller"
-       name="Manitux Repo Installer"
-       version="1.0.2"
+<addon id="plugin.video.fullhdfilmizlesene"
+       name="FullHDFilmizlesene"
+       version="1.0.0"
        provider-name="manitux">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.manituxui"/>
+        <import addon="script.module.manituxhttp"/>
+        <import addon="plugin.video.youtube" optional="true"/>
     </requires>
-    <extension point="xbmc.python.script" library="addon.py">
-        <provides>executable</provides>
+    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
+        <provides>video</provides>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="tr_TR">Kisa kod ile Kodi repository ve plugin kurucu</summary>
-        <summary lang="en_GB">Kodi repository and plugin installer from short code</summary>
-        <description lang="tr_TR">TinyURL gibi kisa adres servislerinden zip adresini cozer ve secime gore repository veya plugin eklentisini Kodi'ye kurar.</description>
-        <description lang="en_GB">Resolves zip URLs from short URL services such as TinyURL and installs a repository or plugin add-on into Kodi.</description>
+        <summary>FullHDFilmizlesene Kodi video eklentisi</summary>
+        <description>FullHDFilmizlesene uzerinden katalog, arama, metadata ve kaynak cozumu saglar.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
+<addon id="plugin.video.hdfilmcehennemi"
+       name="HDFilmCehennemi"
+       version="1.0.16"
+       provider-name="manitux">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.manituxui"/>
+        <import addon="script.module.manituxhttp"/>
+        <import addon="plugin.video.youtube" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary>HDFilmCehennemi Kodi video eklentisi</summary>
+        <description>Hdfilmcehennemi üzerinden film ve dizi listeler, kaynakları çözer ve Kodi'de oynatir.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
+<addon id="plugin.video.powersinema"
+       name="Power Sinema"
+       version="1.0.0"
+       provider-name="manitux">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.manituxhttp"/>
+        <import addon="script.module.manituxui"/>
+        <import addon="inputstream.adaptive" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary>Power Sinema Kodi video eklentisi</summary>
+        <description>Power Sinema M3U listesini kategoriler, arama ve sayfalama ile sunar.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
+<addon id="plugin.video.sinewix"
+       name="SineWix"
+       version="1.0.1"
+       provider-name="manitux">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.manituxui"/>
+        <import addon="script.module.manituxhttp"/>
+        <import addon="inputstream.adaptive" optional="true"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary>SineWix Kodi video eklentisi</summary>
+        <description>SineWix üzerinden film, dizi, anime ve bölüm kaynaklarını listeler.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
+<addon id="repository.manitux"
+       name="Manitux Repository"
+       version="1.0.0"
+       provider-name="manitux">
+    <requires>
+        <import addon="xbmc.addon" version="12.0.0"/>
+    </requires>
+    <extension point="xbmc.addon.repository" name="Manitux Repository">
+        <dir>
+            <info compressed="false">https://raw.githubusercontent.com/manitux-app/kodi-plugins/main/repository.manitux/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/manitux-app/kodi-plugins/main/repository.manitux/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/manitux-app/kodi-plugins/main/repository.manitux/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="tr_TR">Manitux Kodi eklenti deposu</summary>
+        <summary lang="en_GB">Manitux Kodi add-on repository</summary>
+        <description lang="tr_TR">Manitux Kodi eklentileri ve bagimliliklari icin depo.</description>
+        <description lang="en_GB">Repository for Manitux Kodi add-ons and dependencies.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
@@ -141,18 +212,22 @@
         </assets>
     </extension>
 </addon>
-<addon id="script.module.tlsclient" name="TLS Client" version="1.0.1" provider-name="serdar">
+<addon id="script.module.manituxextractors"
+       name="Manitux Extractors"
+       version="1.0.0"
+       provider-name="manitux">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.manituxhttp"/>
     </requires>
     <extension point="xbmc.python.module" library="lib"/>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">Cross-platform TLS HTTP client module for Kodi add-ons.</summary>
-        <summary lang="tr_TR">Kodi eklentileri icin platform bagimsiz TLS HTTP istemci modulu.</summary>
-        <description lang="en_GB">A pure Python HTTP/TLS helper that works on Kodi platforms including Android without bundled native binaries.</description>
-        <description lang="tr_TR">Android dahil Kodi platformlarinda native binary gerektirmeden calisan saf Python HTTP/TLS yardimcisi.</description>
+        <summary lang="tr_TR">Manitux Kodi eklentileri icin ortak video kaynak cozucusu.</summary>
+        <summary lang="en_GB">Shared video host extractor module for Manitux Kodi add-ons.</summary>
+        <description lang="tr_TR">RapidVid, PeaceMakerst, FirePlayer, TauVideo, HDMomPlayer, SibNet, OK.ru, PixelDrain ve Dailymotion kaynaklarini Kodi icin cozer.</description>
+        <description lang="en_GB">Resolves RapidVid, PeaceMakerst, FirePlayer, TauVideo, HDMomPlayer, SibNet, OK.ru, PixelDrain and Dailymotion video streams for Kodi.</description>
         <platform>all</platform>
-        <license>MIT</license>
+        <license>GPL-3.0-or-later</license>
     </extension>
 </addon>
 <addon id="script.module.manituxhttp" name="Manitux HTTP" version="1.0.6" provider-name="manitux">
@@ -173,79 +248,6 @@
         <description lang="tr_TR">Requests uyumlu, urllib yedekli kucuk HTTP sarmalayicisi.</description>
         <platform>all</platform>
         <license>MIT</license>
-    </extension>
-</addon>
-<addon id="plugin.video.dizibox"
-       name="DiziBOX"
-       version="1.0.7"
-       provider-name="manitux">
-    <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="script.module.manituxui"/>
-        <import addon="script.module.manituxhttp"/>
-        <import addon="script.module.pycryptodome"/>
-        <import addon="inputstream.adaptive" optional="true"/>
-        <import addon="plugin.video.youtube" optional="true"/>
-    </requires>
-    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
-        <provides>video</provides>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary>DiziBOX Kodi video eklentisi</summary>
-        <description>DiziBOX uzerinden dizi arsivi, bolumler ve video kaynaklarini listeler.</description>
-        <platform>all</platform>
-        <license>GPL-3.0-or-later</license>
-        <assets>
-            <icon>icon.png</icon>
-        </assets>
-    </extension>
-</addon>
-<addon id="plugin.video.dizipal"
-       name="DiziPal"
-       version="1.0.5"
-       provider-name="manitux">
-    <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="script.module.manituxui"/>
-        <import addon="script.module.manituxhttp"/>
-        <import addon="inputstream.adaptive" optional="true"/>
-        <import addon="plugin.video.youtube" optional="true"/>
-    </requires>
-    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
-        <provides>video</provides>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary>DiziPal Kodi video eklentisi</summary>
-        <description>DiziPal uzerinden dizi, film, bolum ve video kaynaklarini listeler.</description>
-        <platform>all</platform>
-        <license>GPL-3.0-or-later</license>
-        <assets>
-            <icon>icon.png</icon>
-        </assets>
-    </extension>
-</addon>
-<addon id="plugin.video.dizimom"
-       name="DiziMom"
-       version="1.0.2"
-       provider-name="manitux">
-    <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="script.module.manituxui"/>
-        <import addon="script.module.manituxhttp"/>
-        <import addon="inputstream.adaptive" optional="true"/>
-        <import addon="plugin.video.youtube" optional="true"/>
-    </requires>
-    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
-        <provides>video</provides>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary>DiziMom Kodi video eklentisi</summary>
-        <description>DiziMom uzerinden dizi, bolum ve video kaynaklarini listeler.</description>
-        <platform>all</platform>
-        <license>GPL-3.0-or-later</license>
-        <assets>
-            <icon>icon.png</icon>
-        </assets>
     </extension>
 </addon>
 <addon id="script.module.manituxui"
@@ -285,70 +287,27 @@
     <description lang="en_GB">A Manitux interface designed for television and remote control use.</description>
   </extension>
 </addon>
-<addon id="plugin.video.powersinema"
-       name="Power Sinema"
-       version="1.0.0"
-       provider-name="manitux">
-    <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="script.module.manituxhttp"/>
-        <import addon="script.module.manituxui"/>
-        <import addon="inputstream.adaptive" optional="true"/>
-    </requires>
-    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
-        <provides>video</provides>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary>Power Sinema Kodi video eklentisi</summary>
-        <description>Power Sinema M3U listesini kategoriler, arama ve sayfalama ile sunar.</description>
-        <platform>all</platform>
-        <license>GPL-3.0-or-later</license>
-        <assets>
-            <icon>icon.png</icon>
-        </assets>
-    </extension>
-</addon>
-<addon id="plugin.video.dizibal"
-       name="Dizibal"
-       version="1.0.2"
-       provider-name="manitux">
-    <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="script.module.manituxui"/>
-        <import addon="script.module.manituxhttp"/>
-        <import addon="inputstream.adaptive" optional="true"/>
-    </requires>
-    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
-        <provides>video</provides>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary>Dizibal Kodi video eklentisi</summary>
-        <description>Dizibal uzerinden film, dizi, anime ve bolum kaynaklarini listeler.</description>
-        <platform>all</platform>
-        <license>GPL-3.0-or-later</license>
-        <assets>
-            <icon>icon.png</icon>
-        </assets>
-    </extension>
-</addon>
-<addon id="plugin.video.sinewix"
-       name="SineWix"
+<addon id="repository.manitux"
+       name="Manitux Repository"
        version="1.0.1"
        provider-name="manitux">
     <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="script.module.manituxui"/>
-        <import addon="script.module.manituxhttp"/>
-        <import addon="inputstream.adaptive" optional="true"/>
+        <import addon="xbmc.addon" version="12.0.0"/>
     </requires>
-    <extension point="xbmc.python.pluginsource" provides="video" library="addon.py">
-        <provides>video</provides>
+    <extension point="xbmc.addon.repository" name="Manitux Repository">
+        <dir>
+            <info compressed="false">https://raw.githubusercontent.com/taroxzen/manitux-kodi/main/repository.manitux/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/taroxzen/manitux-kodi/main/repository.manitux/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/taroxzen/manitux-kodi/main/repository.manitux/</datadir>
+        </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary>SineWix Kodi video eklentisi</summary>
-        <description>SineWix üzerinden film, dizi, anime ve bölüm kaynaklarını listeler.</description>
+        <summary lang="tr_TR">Manitux Kodi eklenti deposu</summary>
+        <summary lang="en_GB">Manitux Kodi add-on repository</summary>
+        <description lang="tr_TR">Manitux Kodi eklentileri ve bagimliliklari icin depo.</description>
+        <description lang="en_GB">Repository for Manitux Kodi add-ons and dependencies.</description>
         <platform>all</platform>
-        <license>GPL-3.0-or-later</license>
+        <license>MIT</license>
         <assets>
             <icon>icon.png</icon>
         </assets>

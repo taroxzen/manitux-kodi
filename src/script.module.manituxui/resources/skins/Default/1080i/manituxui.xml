@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="window">
+    <defaultcontrol always="true">100</defaultcontrol>
+    <coordinates>
+        <system>1</system>
+        <left>0</left>
+        <top>0</top>
+    </coordinates>
+    <controls>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <texture>manitux_solid.png</texture>
+            <colordiffuse>dialog_tint</colordiffuse>
+        </control>
+        <control type="label">
+            <left>64</left>
+            <top>38</top>
+            <width>420</width>
+            <height>56</height>
+            <font>font30_title</font>
+            <textcolor>white</textcolor>
+            <label>$INFO[Window.Property(addon_title)]</label>
+            <animation effect="fade" start="100" end="35" time="140" condition="String.IsEqual(Window.Property(loading),true)">Conditional</animation>
+        </control>
+        <control type="label">
+            <left>1456</left>
+            <top>38</top>
+            <width>400</width>
+            <height>56</height>
+            <font>font30_title</font>
+            <textcolor>grey</textcolor>
+            <align>right</align>
+            <label>manitux</label>
+            <animation effect="fade" start="100" end="35" time="140" condition="String.IsEqual(Window.Property(loading),true)">Conditional</animation>
+        </control>
+        <control type="list" id="100">
+            <left>64</left>
+            <top>120</top>
+            <width>360</width>
+            <height>860</height>
+            <onright>200</onright>
+            <animation effect="fade" start="100" end="35" time="140" condition="String.IsEqual(Window.Property(loading),true)">Conditional</animation>
+            <itemlayout height="54" width="360">
+                <control type="label">
+                    <left>18</left>
+                    <top>0</top>
+                    <width>324</width>
+                    <height>54</height>
+                    <aligny>center</aligny>
+                    <font>font13</font>
+                    <textcolor>grey</textcolor>
+                    <selectedcolor>selected</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </itemlayout>
+            <focusedlayout height="54" width="360">
+                <control type="image">
+                    <left>0</left>
+                    <top>4</top>
+                    <width>360</width>
+                    <height>46</height>
+                    <texture>manitux_solid.png</texture>
+                    <colordiffuse>button_focus</colordiffuse>
+                    <visible>Control.HasFocus(100)</visible>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>4</top>
+                    <width>360</width>
+                    <height>46</height>
+                    <texture>manitux_solid.png</texture>
+                    <colordiffuse>secondary_background</colordiffuse>
+                    <visible>!Control.HasFocus(100)</visible>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>4</top>
+                    <width>4</width>
+                    <height>46</height>
+                    <texture>manitux_solid.png</texture>
+                    <colordiffuse>button_alt_focus</colordiffuse>
+                    <visible>!Control.HasFocus(100)</visible>
+                </control>
+                <control type="label">
+                    <left>18</left>
+                    <top>0</top>
+                    <width>324</width>
+                    <height>54</height>
+                    <aligny>center</aligny>
+                    <font>font13</font>
+                    <textcolor>white</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </focusedlayout>
+        </control>
+        <control type="panel" id="200">
+            <left>470</left>
+            <top>120</top>
+            <width>1386</width>
+            <height>860</height>
+            <onleft>100</onleft>
+            <preloaditems>2</preloaditems>
+            <orientation>vertical</orientation>
+            <animation effect="fade" start="100" end="28" time="140" condition="String.IsEqual(Window.Property(loading),true)">Conditional</animation>
+            <itemlayout width="231" height="390">
+                <control type="image">
+                    <left>16</left>
+                    <top>10</top>
+                    <width>200</width>
+                    <height>290</height>
+                    <aspectratio align="center" aligny="center">scale</aspectratio>
+                    <texture background="true">$INFO[ListItem.Art(poster)]</texture>
+                    <visible>!String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>20</left><top>14</top><width>76</width><height>36</height>
+                    <texture colordiffuse="CC000000">manitux_solid.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(year)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="label">
+                    <left>20</left><top>14</top><width>76</width><height>36</height>
+                    <font>font12</font><align>center</align><aligny>center</aligny>
+                    <textcolor>white</textcolor>
+                    <label>$INFO[ListItem.Property(year)]</label>
+                    <visible>!String.IsEmpty(ListItem.Property(year)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>160</left><top>14</top><width>52</width><height>36</height>
+                    <texture colordiffuse="CC000000">manitux_solid.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(rating)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="label">
+                    <left>160</left><top>14</top><width>48</width><height>36</height>
+                    <font>font12</font><align>right</align><aligny>center</aligny>
+                    <textcolor>FFFFD54F</textcolor>
+                    <label>$INFO[ListItem.Property(rating)]</label>
+                    <visible>!String.IsEmpty(ListItem.Property(rating)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>16</left>
+                    <top>10</top>
+                    <width>200</width>
+                    <height>290</height>
+                    <texture>manitux_solid.png</texture>
+                    <colordiffuse>secondary_background</colordiffuse>
+                    <visible>String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>65</left>
+                    <top>64</top>
+                    <width>100</width>
+                    <height>180</height>
+                    <aspectratio align="center" aligny="center">keep</aspectratio>
+                    <texture>$INFO[ListItem.Property(page_icon)]</texture>
+                    <visible>String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="label">
+                    <left>16</left>
+                    <top>312</top>
+                    <width>200</width>
+                    <height>42</height>
+                    <font>font12</font>
+                    <textcolor>white</textcolor>
+                    <align>center</align>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="textbox">
+                    <left>16</left>
+                    <top>306</top>
+                    <width>200</width>
+                    <height>64</height>
+                    <font>font12</font>
+                    <textcolor>white</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <wrap>true</wrap>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>!String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+            </itemlayout>
+            <focusedlayout width="231" height="390">
+                <control type="image">
+                    <left>8</left>
+                    <top>2</top>
+                    <width>216</width>
+                    <height>306</height>
+                    <texture>manitux_solid.png</texture>
+                    <colordiffuse>button_focus</colordiffuse>
+                    <animation effect="zoom" start="100" end="108" time="200" tween="sine" easing="inout" center="116,155">Focus</animation>
+                </control>
+                <control type="image">
+                    <left>16</left>
+                    <top>10</top>
+                    <width>200</width>
+                    <height>290</height>
+                    <aspectratio align="center" aligny="center">scale</aspectratio>
+                    <texture background="true">$INFO[ListItem.Art(poster)]</texture>
+                    <animation effect="zoom" start="100" end="108" time="200" tween="sine" easing="inout" center="116,155">Focus</animation>
+                    <visible>!String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>20</left><top>14</top><width>76</width><height>36</height>
+                    <texture colordiffuse="CC000000">manitux_solid.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(year)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="label">
+                    <left>20</left><top>14</top><width>76</width><height>36</height>
+                    <font>font12</font><align>center</align><aligny>center</aligny>
+                    <textcolor>white</textcolor>
+                    <label>$INFO[ListItem.Property(year)]</label>
+                    <visible>!String.IsEmpty(ListItem.Property(year)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>160</left><top>14</top><width>52</width><height>36</height>
+                    <texture colordiffuse="CC000000">manitux_solid.png</texture>
+                    <visible>!String.IsEmpty(ListItem.Property(rating)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="label">
+                    <left>160</left><top>14</top><width>48</width><height>36</height>
+                    <font>font12</font><align>right</align><aligny>center</aligny>
+                    <textcolor>FFFFD54F</textcolor>
+                    <label>$INFO[ListItem.Property(rating)]</label>
+                    <visible>!String.IsEmpty(ListItem.Property(rating)) + !String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>16</left>
+                    <top>10</top>
+                    <width>200</width>
+                    <height>290</height>
+                    <texture>manitux_solid.png</texture>
+                    <colordiffuse>secondary_background</colordiffuse>
+                    <visible>String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="image">
+                    <left>65</left>
+                    <top>64</top>
+                    <width>100</width>
+                    <height>180</height>
+                    <aspectratio align="center" aligny="center">keep</aspectratio>
+                    <texture>$INFO[ListItem.Property(page_icon)]</texture>
+                    <visible>String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="label">
+                    <left>16</left>
+                    <top>318</top>
+                    <width>200</width>
+                    <height>42</height>
+                    <font>font12</font>
+                    <textcolor>white</textcolor>
+                    <align>center</align>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+                <control type="textbox">
+                    <left>16</left>
+                    <top>310</top>
+                    <width>200</width>
+                    <height>64</height>
+                    <font>font12</font>
+                    <textcolor>white</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <wrap>true</wrap>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>!String.IsEqual(ListItem.Property(is_page_button),true)</visible>
+                </control>
+            </focusedlayout>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1920</width>
+            <height>1080</height>
+            <texture>manitux_solid.png</texture>
+            <colordiffuse>dialog_tint</colordiffuse>
+            <visible>String.IsEqual(Window.Property(loading),true)</visible>
+            <animation effect="fade" start="0" end="100" time="140">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        </control>
+        <control type="image">
+            <left>920</left>
+            <top>478</top>
+            <width>80</width>
+            <height>80</height>
+            <aspectratio>keep</aspectratio>
+            <texture colordiffuse="button_focus">special://skin/media/spinner.png</texture>
+            <visible>String.IsEqual(Window.Property(loading),true)</visible>
+            <animation effect="fade" start="0" end="100" time="140">Visible</animation>
+            <animation effect="rotate" end="-45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="String.IsEqual(Window.Property(loading),true)">Conditional</animation>
+        </control>
+        <control type="image">
+            <left>935</left>
+            <top>493</top>
+            <width>50</width>
+            <height>50</height>
+            <aspectratio>keep</aspectratio>
+            <texture flipx="true" colordiffuse="button_focus">special://skin/media/spinner.png</texture>
+            <visible>String.IsEqual(Window.Property(loading),true)</visible>
+            <animation effect="fade" start="0" end="100" time="140">Visible</animation>
+            <animation effect="rotate" end="45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="String.IsEqual(Window.Property(loading),true)">Conditional</animation>
+        </control>
+        <control type="label">
+            <left>470</left>
+            <top>990</top>
+            <width>1386</width>
+            <height>40</height>
+            <font>font13</font>
+            <textcolor>grey</textcolor>
+            <align>center</align>
+            <label>$INFO[Window.Property(empty_message)]</label>
+            <visible>!String.IsEmpty(Window.Property(empty_message)) + !String.IsEqual(Window.Property(loading),true)</visible>
+        </control>
+    </controls>
+</window>

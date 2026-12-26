@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.module.manituxextractors"
+       name="Manitux Extractors"
+       version="1.0.0"
+       provider-name="manitux">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.manituxhttp"/>
+    </requires>
+    <extension point="xbmc.python.module" library="lib"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="tr_TR">Manitux Kodi eklentileri icin ortak video kaynak cozucusu.</summary>
+        <summary lang="en_GB">Shared video host extractor module for Manitux Kodi add-ons.</summary>
+        <description lang="tr_TR">RapidVid, PeaceMakerst, FirePlayer, TauVideo, HDMomPlayer, SibNet, OK.ru, PixelDrain ve Dailymotion kaynaklarini Kodi icin cozer.</description>
+        <description lang="en_GB">Resolves RapidVid, PeaceMakerst, FirePlayer, TauVideo, HDMomPlayer, SibNet, OK.ru, PixelDrain and Dailymotion video streams for Kodi.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+    </extension>
+</addon>
