@@ -119,6 +119,9 @@ class Session(object):
         if params:
             url = _append_query(url, params)
 
+        if _is_blocked_ad_url(url):
+            return Response(url=url, status_code=204, content=b"", headers={"X-Manitux-AdBlock": "blocked"})
+
         if self._requests_session is not None:
             try:
                 response = self._request_with_requests(
@@ -363,3 +366,50 @@ def _verify_value(verify):
     if certifi is not None and verify is True:
         return certifi.where()
     return verify
+
+
+_ADBLOCK_DOMAINS = (
+    "doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "google-analytics.com",
+    "googletagmanager.com",
+    "adservice.google.com",
+    "popads.net",
+    "popcash.net",
+    "propellerads.com",
+    "adsterra.com",
+    "highperformanceformat.com",
+    "profitablegatecpm.com",
+    "exoclick.com",
+    "juicyads.com",
+    "trafficjunky.net",
+    "wargamings.net",
+    "mc.yandex.ru",
+    "histats.com",
+    "cloudflareinsights.com",
+    "adnxs.com",
+    "taboola.com",
+    "outbrain.com",
+    "mgid.com",
+    "onclickads.net",
+    "acscdn.com",
+    "adskeeper.co.uk",
+)
+
+
+def _is_blocked_ad_url(url):
+    try:
+        try:
+            from urllib.parse import urlparse as _urlparse
+        except ImportError:
+            from urlparse import urlparse as _urlparse
+        host = (_urlparse(url).hostname or "").lower()
+    except Exception:
+        return False
+    if not host:
+        return False
+    for domain in _ADBLOCK_DOMAINS:
+        if host == domain or host.endswith("." + domain):
+            return True
+    return False

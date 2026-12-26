@@ -230,7 +230,7 @@
         <license>GPL-3.0-or-later</license>
     </extension>
 </addon>
-<addon id="script.module.manituxhttp" name="Manitux HTTP" version="1.0.6" provider-name="manitux">
+<addon id="script.module.manituxhttp" name="Manitux HTTP" version="1.0.7" provider-name="manitux">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" optional="true"/>
