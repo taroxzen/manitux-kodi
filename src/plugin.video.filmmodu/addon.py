@@ -21,7 +21,11 @@ ADDON_ID = bytes.fromhex('706c7567696e2e766964656f2e66696c6d6d6f6475').decode('u
 l = ADDON_ID + bytes.fromhex('2e736b69705f6775695f756e74696c').decode('utf-8')
 ADDON = xbmcaddon.Addon(id=ADDON_ID)
 HANDLE = int(sys.argv[1])
-BASE_URL = ADDON.getSetting(bytes.fromhex('626173655f75726c').decode('utf-8')) or bytes.fromhex('68747470733a2f2f66696c6d6d6f64752e6f6e65').decode('utf-8')
+_RAW_BASE_URL = (ADDON.getSetting('base_url') or 'https://filmmodu.cc').rstrip('/')
+BASE_URL = 'https://filmmodu.cc' if _RAW_BASE_URL in (
+    'https://filmmodu.one', 'https://www.filmmodu.one',
+    'http://filmmodu.one', 'http://www.filmmodu.one',
+) else _RAW_BASE_URL
 UA = ADDON.getSetting(bytes.fromhex('757365725f6167656e74').decode('utf-8')) or bytes.fromhex('4d6f7a696c6c612f352e3020285831313b204c696e7578207838365f363429204170706c655765624b69742f3533372e333620284b48544d4c2c206c696b65204765636b6f29204368726f6d652f3132342e30205361666172692f3533372e3336').decode('utf-8')
 site = FilmModuSite(BASE_URL, UA)
 
@@ -79,9 +83,7 @@ def build_url(query):
     return sys.argv[0] + bytes.fromhex('3f').decode('utf-8') + urlencode(query)
 
 def art_url(url, referer=None):
-    if not url or bytes.fromhex('7c').decode('utf-8') in url or (not url.startswith((bytes.fromhex('687474703a2f2f').decode('utf-8'), bytes.fromhex('68747470733a2f2f').decode('utf-8')))):
-        return url
-    return url + kodi_headers(referer or BASE_URL + bytes.fromhex('2f').decode('utf-8'))
+    return url or ''
 
 def add_directory(title, action, url=bytes.fromhex('').decode('utf-8'), image=bytes.fromhex('').decode('utf-8'), plot=bytes.fromhex('').decode('utf-8')):
     IIIl = xbmcgui.ListItem(label=title)
@@ -304,7 +306,8 @@ def kodi_headers(referer=None):
     return bytes.fromhex('7c').decode('utf-8') + bytes.fromhex('26').decode('utf-8').join((bytes.fromhex('7b307d3d7b317d').decode('utf-8').format(IIII, quote(IIIII)) for IIII, IIIII in headers.items() if IIIII))
 
 def is_hls(url):
-    return bytes.fromhex('2e6d337538').decode('utf-8') in (url or bytes.fromhex('').decode('utf-8')).split(bytes.fromhex('7c').decode('utf-8'), 1)[0].lower()
+    clean = (url or '').split('|', 1)[0].lower()
+    return '.m3u8' in clean or '/list/' in clean
 
 def is_extensionless(url):
     ll = (url or bytes.fromhex('').decode('utf-8')).split(bytes.fromhex('7c').decode('utf-8'), 1)[0].split(bytes.fromhex('3f').decode('utf-8'), 1)[0].rstrip(bytes.fromhex('2f').decode('utf-8'))

@@ -30,7 +30,7 @@ class DiziMomExtractor(object):
         if lllI.is_youtube(lIl):
             return (lIl + lllI.kodi_headers(referer), [])
         netloc = urlparse(lIl).netloc.lower()
-        if any(h in netloc for h in ('hdstreamable.com', 'hdplayersystem.com', 'peacemakerst.com')):
+        if any(h in netloc for h in ('hdstreamable.com', 'hdplayersystem.com', 'peacemakerst.com', 'hlsmoly.com')):
             return lllI.resolve_fireplayer(lIl, url)
         if bytes.fromhex('766964656f736579726564').decode('utf-8') in urlparse(lIl).netloc.lower():
             return lllI.resolve_videoseyred(lIl)
@@ -50,6 +50,10 @@ class DiziMomExtractor(object):
         IIlIl = lllI._first(bytes.fromhex('2f283f3a766964656f7c656d626564292f285b5e2f3f235d2b29').decode('utf-8'), url)
         if not IIlIl:
             return (None, [])
+        try:
+            lllI.session.get(url, headers=lllI.headers(page_url or lllI.main_url + '/'), timeout=15, allow_redirects=True, tls_client_identifier='chrome_144')
+        except Exception:
+            pass
         I = url.split(bytes.fromhex('3f').decode('utf-8'), 1)[0].rstrip(bytes.fromhex('2f').decode('utf-8')) + bytes.fromhex('3f646f3d676574566964656f').decode('utf-8')
         Il = bytes.fromhex('686173683d7b307d26723d7b317d26733d').decode('utf-8').format(quote(IIlIl), quote(page_url or lllI.main_url + bytes.fromhex('2f').decode('utf-8'))).encode(bytes.fromhex('7574662d38').decode('utf-8'))
         headers = {bytes.fromhex('557365722d4167656e74').decode('utf-8'): lllI.user_agent, bytes.fromhex('416363657074').decode('utf-8'): bytes.fromhex('2a2f2a').decode('utf-8'), bytes.fromhex('436f6e74656e742d54797065').decode('utf-8'): bytes.fromhex('6170706c69636174696f6e2f782d7777772d666f726d2d75726c656e636f6465643b20636861727365743d5554462d38').decode('utf-8'), bytes.fromhex('52656665726572').decode('utf-8'): url, bytes.fromhex('4f726967696e').decode('utf-8'): lllI.origin(url), bytes.fromhex('582d5265717565737465642d57697468').decode('utf-8'): bytes.fromhex('584d4c4874747052657175657374').decode('utf-8')}

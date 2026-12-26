@@ -168,19 +168,30 @@ def parse_detail(html_text, page_url, base_url):
 def parse_episodes(html_text, base_url, default_image=""):
     episodes = []
     seen = set()
-    pattern = re.compile(
-        r'<a[^>]+href="([^"]+-bolum-izle/)"[^>]*class="ep-num-btn"[^>]*?(?:title="([^"]*)")?[^>]*>([\s\S]*?)</a>',
+    tag_pattern = re.compile(
+        r'<a\b([^>]*\bclass="[^"]*\bep-num-btn\b[^"]*"[^>]*)>([\s\S]*?)</a>',
         re.I,
     )
-    for match in pattern.finditer(html_text):
-        ep_url = abs_url(base_url, match.group(1))
+    for match in tag_pattern.finditer(html_text):
+        attrs = match.group(1)
+        inner = match.group(2)
+
+        href_match = re.search(r'\bhref="([^"]+)"', attrs, re.I)
+        if not href_match:
+            continue
+        href = href_match.group(1).strip()
+        if not href or href.startswith("#") or href.lower().startswith("javascript:"):
+            continue
+
+        ep_url = abs_url(base_url, href)
         if not ep_url or ep_url in seen:
             continue
         seen.add(ep_url)
 
-        ep_title = clean_text(match.group(2) or "")
+        title_match = re.search(r'\btitle="([^"]*)"', attrs, re.I)
+        ep_title = clean_text(title_match.group(1)) if title_match else ""
         if not ep_title:
-            num_match = re.search(r'class="ep-num-label"[^>]*>([^<]+)<', match.group(3), re.I)
+            num_match = re.search(r'class="ep-num-label"[^>]*>([^<]+)<', inner, re.I)
             ep_title = "Bölüm %s" % clean_text(num_match.group(1)) if num_match else "Bölüm"
 
         episodes.append({
