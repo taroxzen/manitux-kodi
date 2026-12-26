@@ -47,7 +47,7 @@ def update_addons_xml(updates):
         # Strip XML declaration from individual addon.xml
         body = re.sub(r"^\s*<\?xml[^>]*\?>\s*", "", raw_xml, flags=re.I).strip()
         pattern = re.compile(
-            rf'<addon\s+id="{re.escape(addon_id)}"\b.*?</addon>',
+            rf'<addon\s+id="{re.escape(addon_id)}"(?:\s|>).*?</addon>',
             re.S,
         )
         if pattern.search(content):
